@@ -1,0 +1,113 @@
+:root{
+  --navy:#1b2d5b; --gold:#f2e38a; --butter:#fde9a2; --forest:#2b5d14;
+  --lime:#e4f9b3; --teal:#bfe4ea; --blue:#3f8fd0; --ok:#2fbf84; --bad:#e0524f;
+  --font:'Kanit',system-ui,sans-serif; --slab:'Alfa Slab One','Kanit',serif;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:var(--font);color:var(--navy);background:var(--teal)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ---------- หน้าจอ ---------- */
+.screen{min-height:100vh;min-height:100dvh;width:100%;display:flex;justify-content:center;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.screen.scenic{background:url(asset/bg.jpg) center bottom/cover fixed no-repeat}
+.screen.plain{background:var(--teal)}
+.col{width:100%;max-width:430px;padding:20px 20px 110px;display:flex;flex-direction:column;align-items:center}
+
+/* ---------- ปุ่ม ---------- */
+.btn{font-family:var(--slab);font-size:1.7rem;letter-spacing:.04em;color:var(--forest);
+  background:var(--butter);border:3px solid var(--forest);border-radius:16px;padding:6px 34px;
+  box-shadow:0 8px 14px rgba(0,0,0,.18);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn:disabled{filter:grayscale(1);opacity:.55;cursor:not-allowed}
+.dock{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.dock .btn{pointer-events:auto}
+
+/* ---------- การ์ดข้อมูล (หน้า 1 และ 6) ---------- */
+.info-list{width:100%;display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border:2px solid var(--navy);border-radius:14px;overflow:hidden}
+.card-head{background:var(--navy);color:var(--gold);font-weight:600;font-size:1.25rem;line-height:1.25;
+  text-align:center;padding:26px 14px 14px;position:relative}
+.card-head::before{content:"";position:absolute;left:10px;top:8px;width:8px;height:8px;border-radius:50%;
+  background:#f6b6b6;box-shadow:12px 0 0 #f2e38a,24px 0 0 #c9a8f0}
+.card-sum{display:flex;align-items:center;gap:8px;padding:6px 10px;width:100%;text-align:left;font-size:.85rem}
+.card-sum span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:26px;height:26px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.chev::after{content:"";width:8px;height:8px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.card.open .chev::after{transform:translateY(2px) rotate(-135deg)}
+.card-body{display:none;padding:12px 14px 4px;text-align:center;font-size:.95rem;line-height:1.55}
+.card.open .card-body{display:block}
+.card.open .card-sum{border-top:1px solid var(--navy);margin-top:10px;font-size:.9rem}
+.card:not(.open) .card-sum span{color:#333}
+.group-title{align-self:stretch;background:var(--lime);border-radius:999px;padding:6px 16px;text-align:center;font-weight:500;margin-bottom:18px}
+
+/* ---------- หน้า 1: bottom sheet ---------- */
+.dim{position:fixed;inset:0;background:rgba(20,40,60,.25)}
+.sheet{position:fixed;left:50%;bottom:0;width:min(82vw,330px);height:min(70dvh,620px);
+  transform:translate(-50%,0);background:url(asset/ticket.png) top center/100% auto no-repeat;
+  animation:rise .6s cubic-bezier(.2,.9,.3,1) both;filter:drop-shadow(0 -6px 16px rgba(0,0,0,.2))}
+.sheet-top{height:26%;display:grid;place-items:center;padding-top:6%}
+.sheet-text{padding:8% 17%;text-align:center;font-weight:600;font-size:1.2rem;line-height:1.45;color:var(--forest)}
+.sheet-fill{position:absolute;left:2%;right:2%;top:50%;bottom:0;background:#fff;z-index:-1}
+@keyframes rise{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+
+/* ---------- หน้า 2: keyword ---------- */
+.kw-head{width:100%;background:url(asset/keyword-frame.png) center/100% 100% no-repeat;
+  padding:20px 22px 24px;text-align:center;font-weight:600;color:#2b6a12;font-size:1.05rem;margin-bottom:10px}
+.booth{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:22px;position:relative}
+.booth+.booth::before{content:"";position:absolute;top:-24px;width:4px;height:22px;background:var(--blue)}
+.booth+.booth::after{content:"";position:absolute;top:-30px;width:14px;height:14px;border-radius:50%;background:var(--blue)}
+.tab{background:var(--navy);color:var(--gold);font-weight:600;padding:2px 26px;border-radius:10px 10px 0 0}
+.field{width:100%;background:#fff;border:2.5px solid #111;border-radius:14px;padding:14px;
+  font:500 .95rem/1.4 var(--font);color:var(--navy);resize:none;overflow:hidden;min-height:64px;text-align:center}
+.field::placeholder{color:#8a8a8a;font-weight:400}
+.field.good{border-color:var(--ok);background:#effcf6}
+.field.bad{border-color:var(--bad)}
+
+/* ---------- หน้า 3: drag & drop ---------- */
+.pill{background:var(--blue);color:#fff;font-weight:500;border-radius:999px;padding:6px 18px;text-align:center;font-size:.95rem}
+.q-card{width:100%;background:#fff;border:2.5px solid #111;border-radius:18px;padding:22px 20px;margin:20px 0}
+.q-text{text-align:center;font-weight:600;font-size:1.2rem;line-height:1.4}
+.q-slotbox{background:var(--navy);border-radius:14px;padding:30px 20px;margin-top:16px}
+.slot{min-height:46px;border-radius:999px;background:#b8b8b8;display:grid;place-items:center;padding:6px 14px;
+  font-weight:500;text-align:center;transition:background .15s,transform .15s}
+.slot.hot{background:#d5d5d5;transform:scale(1.04)}
+.slot.ok{background:var(--ok);color:#fff}
+.slot.bad{background:var(--bad);color:#fff}
+.opts{width:100%;display:flex;flex-direction:column;gap:14px}
+.opt{width:100%;background:var(--butter);border:2.5px solid #111;border-radius:18px;padding:14px;
+  font-size:1.2rem;font-weight:500;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.opt.dragging,.opt.used{opacity:.35}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;box-shadow:0 12px 24px rgba(0,0,0,.3);opacity:.95;
+  background:var(--butter);border:2.5px solid #111;border-radius:18px;padding:14px;font-size:1.2rem;font-weight:500;text-align:center}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.progress{font-weight:500;margin-top:14px;color:var(--navy);background:#ffffffcc;border-radius:999px;padding:2px 14px}
+
+/* ---------- หน้า 5: ผลลัพธ์ ---------- */
+.result{width:100%;background:#fff;border:2.5px solid #111;border-radius:14px;margin-top:60px;overflow:hidden}
+.result-top{padding:18px 16px;text-align:center;border-bottom:1.5px solid var(--navy);font-size:1rem}
+.result-body{padding:34px 22px 26px;text-align:center}
+.badge{width:150px;height:150px;border-radius:50%;margin:0 auto 34px;display:grid;place-items:center;background:var(--ok)}
+.badge.fail{background:var(--bad)}
+.badge svg{width:84px;height:84px;stroke:#fff;stroke-width:12;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.result-msg{font-weight:600;color:var(--forest);line-height:1.45}
+.result-msg.fail{color:#a52a28}
+
+/* ---------- หน้า 6: เมนู hamburger ---------- */
+.burger{position:fixed;top:calc(14px + env(safe-area-inset-top));right:max(14px,calc(50% - 215px + 14px));width:46px;height:46px;
+  border-radius:50%;background:var(--lime);z-index:20;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.burger i{display:block;width:22px;height:3px;border-radius:2px;background:var(--navy);box-shadow:0 7px 0 var(--navy),0 -7px 0 var(--navy)}
+.menu{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),410px);
+  background:#fff;border-radius:22px;padding:18px 70px 18px 18px;z-index:30;display:none;flex-direction:column;align-items:flex-start;gap:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.menu.show{display:flex}
+.menu-item{background:var(--lime);border-radius:12px;padding:6px 16px;font-weight:500;font-size:.95rem;text-align:left}
+.menu-item.on{background:var(--navy);color:var(--gold)}
+.menu-close{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;background:var(--lime);font-size:1.6rem;line-height:1}
+.info .col{padding-top:70px;padding-bottom:40px}
+
+@media (min-width:700px){.col{padding-top:36px}.btn{font-size:1.9rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
