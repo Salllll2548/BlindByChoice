@@ -1,29 +1,22 @@
-/* =========================================================
-   ข้อมูล (แก้ไขได้ที่นี่)
-   ========================================================= */
-
-// หน้า 2: คำตอบที่ถูกต้องของแต่ละบูธ
 const KEYWORDS = [
-  'มีอยู่จริง',
+  'พิสูจน์ว่าพระเจ้ามีอยู่จริง',
   'จะไม่มีความยุติธรรมถ้าไม่มีโลกหลังความตาย',
-  'คืออัลกุรอ่านที่มายืนยันว่าอัลลอฮ์องค์เดียวที่เป็นพระเจ้าที่แท้จริง',
+  'ทำไมถึงเชื่อว่าอัลลอฮ์คือพระเจ้าองค์เดียว',
   'ไม่มีความเป็นเท็จแม้แต่น้อยในอัลกุรอ่าน',
-  'ผู้ที่อ่านไม่ออก เขียนไม่ได้อย่างท่านนบีไม่มีทางแต่งอัลกุรอ่านขึ้นมาเอง'
+  'มูฮัมหมัดคือผู้เผยแพร่ทางนำจากพระเจ้ามายังมนุษย์'
 ];
 
-// หน้า 3: ข้อมูล mock up  (A, B, C = ถูก / D, E, F = ผิด)
+// หน้า 3: ข้อมูล mock up  (A, B, C = ถูก / D, E, F = ผิด)  ok:true = คำตอบที่ถูก
 const DND = [
-  { q: 'พระเจ้าหรือจุดเริ่มต้นผู้สร้างจักรวาล มีอยู่จริงหรือไม่',
-    options: [{ t: 'มีอยู่จริง', ok: true }, { t: 'ไม่มีอยู่จริง', ok: false }] },
-  { q: 'คำถามตัวอย่างข้อ 2', options: [{ t: 'ตัวเลือก D', ok: false }, { t: 'ตัวเลือก A', ok: true }] },
-  { q: 'คำถามตัวอย่างข้อ 3', options: [{ t: 'ตัวเลือก B', ok: true }, { t: 'ตัวเลือก E', ok: false }] },
-  { q: 'คำถามตัวอย่างข้อ 4', options: [{ t: 'ตัวเลือก F', ok: false }, { t: 'ตัวเลือก C', ok: true }] },
-  { q: 'คำถามตัวอย่างข้อ 5', options: [{ t: 'ตัวเลือก A', ok: true }, { t: 'ตัวเลือก D', ok: false }] }
+  {
+    q: 'พิสูจน์อย่างไรว่าพระเจ้ามีอยู่จริง',
+    options: [{ t: 'จักรวาลนี้หรือแม้กระทั่งตัวเรามีระบบซับซ้อนเกินกว่าจะบอกว่าอยู่ดีๆมันก็เกิดขึ้นมา ดังนั้นต้องมีผู้เริ่มต้นที่สร้างขึ้นมา', ok: true }, { t: 'สรรพสิ่งเกิดจากความว่างเปล่าจากการสุ่ม แล้วค่อยๆวิวัฒนาการ', ok: false }]
+  },
+  { q: 'ใครกันที่จะมาตัดสินได้ว่าอะไรคือความยุติธรรม', options: [{ t: 'คนชั่วแค่ตายแล้วสลายไป ไม่ต้องรับผลการกระทำของตัวเอง', ok: false }, { t: 'พระเจ้าผู้ที่สร้างเรามาเท่านั้นที่จะให้ความยุติธรรมแก่เราได้', ok: true }] },
+  { q: 'ทำไมถึงเชื่อว่าอัลลอฮ์คือพระเจ้าองค์เดียว', options: [{ t: 'เมื่อพิจารณาระบบระเบียบของจักรวาลแล้ว หากมีพระเจ้าหลายองค์ก็จะแข่งกันแย่งอำนาจแน่นอน', ok: true }, { t: 'มีหลายองค์', ok: false }] },
+  { q: 'คัมภีร์อัลกุรอ่านที่อิสลามเชื่อกันถูกต้องจริงๆรึเปล่า', options: [{ t: 'มีความเป็นเท็จอยู่ในนั้น', ok: false }, { t: 'จนปัจจุบันไม่มีใครสามารถขัดแย้งสิ่งที่มีอยู่ในอัลกุรอ่านได้เลย', ok: true }] },
+  { q: 'ทำไมเราต้องปฎิบัติตามสิ่งที่นบีมูฮัมหมัด(ซ.ล.)บอก', options: [{ t: 'เพราะท่านคือมนุษย์ธรรมดาที่อัลลอฮ์เลือกมาให้เป็นแบบอย่างของมนุษยชาติ', ok: true }, { t: 'มนุษย์มีอิสระอยากทำอะไรก็ทำ', ok: false }] }
 ];
-
-// true  = วางผิดก็ไปต่อได้ แล้วไปรู้ผลที่หน้า 5 (ถ้าผิดจะขึ้นเครื่องหมายกากบาท)
-// false = วางผิดจะเด้งกลับ ต้องวางให้ถูกก่อนถึงไปต่อได้
-const ALLOW_WRONG = true;
 
 // หน้า 6: กลุ่มเนื้อหา (เมนู hamburger)
 const LOREM = "Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation";
@@ -139,25 +132,32 @@ function pageDnd() {
     <div class="dock" id="dock"></div>`;
 
   const slot = document.getElementById('slot'), opts = [...document.querySelectorAll('.opt')];
-  let done = false;
+  const dock = document.getElementById('dock');
 
+  // วาง/เปลี่ยนคำตอบได้ไม่จำกัด  ปุ่ม Next/Finish จะโผล่เฉพาะตอนที่คำตอบในช่องถูกต้องเท่านั้น
+  let timer;
   const place = (i) => {
-    if (done) return;
+    clearTimeout(timer);
     const o = q.options[i];
-    if (!o.ok && !ALLOW_WRONG) {            // วางผิดแล้วเด้งกลับ
-      slot.classList.add('shake'); setTimeout(() => slot.classList.remove('shake'), 400); return;
-    }
-    done = true;
+    slot.className = 'slot ' + (o.ok ? 'ok' : 'bad');
     slot.textContent = o.t;
-    slot.classList.add(o.ok ? 'ok' : 'bad');
-    opts[i].classList.add('used');
-    opts.forEach(b => b.disabled = true);
+    opts.forEach((b, k) => b.classList.toggle('used', k === i));
     state.picks[state.q] = o.ok;
-    const dock = document.getElementById('dock');
-    dock.innerHTML = `<button class="btn" id="go">${last ? 'Finish' : 'Next'}</button>`;
-    document.getElementById('go').onclick = () => {
-      if (last) go('result'); else { state.q++; go('dnd'); }
-    };
+    dock.innerHTML = '';
+    if (o.ok) {
+      dock.innerHTML = `<button class="btn" id="go">${last ? 'Finish' : 'Next'}</button>`;
+      document.getElementById('go').onclick = () => {
+        if (last) go('result'); else { state.q++; go('dnd'); }
+      };
+    } else {
+      slot.classList.add('shake');
+      timer = setTimeout(() => {          // เด้งคำตอบผิดออกจากช่อง
+        slot.className = 'slot';
+        slot.textContent = '';
+        opts.forEach(b => b.classList.remove('used'));
+        state.picks[state.q] = false;
+      }, 700);
+    }
   };
 
   opts.forEach(btn => enableDrag(btn, slot, () => place(+btn.dataset.i)));
@@ -209,12 +209,12 @@ function pageResult() {
     <section class="screen scenic"><div class="col">
       <div class="result">
         <div class="result-top">${pass ? 'สามารถนำหน้านี้ไปแสดงที่จุดลงทะเบียนเพื่อรับชมกิจกรรม'
-                                       : `ตอบถูก ${state.picks.filter(Boolean).length} จาก ${DND.length} ข้อ`}</div>
+      : `ตอบถูก ${state.picks.filter(Boolean).length} จาก ${DND.length} ข้อ`}</div>
         <div class="result-body">
           <div class="badge ${pass ? '' : 'fail'}">${icon}</div>
           <p class="result-msg ${pass ? '' : 'fail'}">${pass
-            ? 'ท่านได้เรียนรู้แล้วเกี่ยวกับอิสลาม<br>หากมีข้อสงสัยเพิ่มเติมสามารถสอบถาม Staff ได้เลย'
-            : 'ยังมีบางข้อที่ไม่ถูกต้อง<br>ลองเล่นอีกครั้งนะ'}</p>
+      ? 'ท่านได้เรียนรู้แล้วเกี่ยวกับอิสลาม<br>หากมีข้อสงสัยเพิ่มเติมสามารถสอบถาม Staff ได้เลย'
+      : 'ยังมีบางข้อที่ไม่ถูกต้อง<br>ลองเล่นอีกครั้งนะ'}</p>
         </div>
       </div>
     </div></section>
